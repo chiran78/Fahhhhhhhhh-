@@ -1,0 +1,61 @@
+{
+  "name": "error-sound-extension",
+  "displayName": "Error Sound Extension",
+  "description": "Play sound when Django or React runs and on error",
+  "version": "0.0.1",
+  "main": "./extension.js",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Error Sound Extension",
+      "properties": {
+        "error-sound-extension.enableBuildErrorSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play a sound when terminal output contains error or build failure messages."
+        },
+        "error-sound-extension.enableLineErrorSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play a sound when new editor diagnostics with severity 'Error' appear in the active file."
+        },
+        "error-sound-extension.enableDjangoSound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play a sound when Django development server (python manage.py runserver) starts."
+        },
+        "error-sound-extension.buildErrorSoundPath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom sound file path for terminal/build errors. Use an absolute path or a path relative to the workspace (project). Leave empty to use the extension default."
+        },
+        "error-sound-extension.lineErrorSoundPath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom sound file path for editor line/diagnostic errors. Use an absolute path or a path relative to the workspace (project). Leave empty to use the extension default."
+        },
+        "error-sound-extension.djangoSoundPath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom sound file path for Django runserver detected in terminal. Use an absolute path or a path relative to the workspace (project). Leave empty to use the extension default."
+        },
+        "error-sound-extension.reactSoundPath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom sound file path for React/Vite dev server detected in terminal. Use an absolute path or a path relative to the workspace (project). Leave empty to use the extension default."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "play-sound": "^1.1.6"
+  },
+  "enabledApiProposals": [
+    "terminalDataWriteEvent"
+  ]
+}
